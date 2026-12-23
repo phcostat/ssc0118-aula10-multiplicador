@@ -1,0 +1,79 @@
+Aula 10 – Multiplicador de Palavras de 4 Bits
+
+Aluno: Pedro Henrique Costa Teixeira
+
+Objetivo do projeto: Implementar e testar um circuito multiplicador para palavras de 4 bits utilizando unidades de multiplicação construídas a partir de blocos lógicos reutilizáveis. O sistema deve aceitar operandos positivos e negativos (representados por quatro bits de magnitude e um bit de sinal para cada entrada) e apresentar os valores de entrada e o resultado em displays de 7 segmentos, além de indicar visualmente o sinal de cada operando por meio de LEDs dedicados.
+
+Lógica utilizada: O circuito foi desenvolvido de forma modular, reutilizando o bloco de controle de display de 7 segmentos da Aula 04 e um bloco elementar de multiplicação responsável por combinar bits individuais das entradas e propagar resultados intermediários (Resultado e Cout). A multiplicação é realizada pelo método clássico de produtos parciais: cada bit do multiplicando é combinado com cada bit do multiplicador, formando linhas de produtos que são posteriormente somadas em cascata até produzir o resultado final de 8 bits. Os quatro bits menos significativos do resultado são enviados para um display hexadecimal e os quatro bits mais significativos para um segundo display, permitindo representar corretamente valores de 00h até FFh. Como os operandos podem possuir sinal, foram adicionados dois bits independentes (sinalA e sinalB), cada um controlando um LED indicador correspondente (ledSinalA e ledSinalB). O resultado numérico apresentado nos displays corresponde apenas à magnitude calculada pelo circuito multiplicador, enquanto a sinalização dos operandos é realizada externamente pelos LEDs. A estrutura modular adotada facilita a depuração, reaproveita circuitos desenvolvidos anteriormente e permite expandir o projeto para palavras maiores sem alterações conceituais na arquitetura.
+
+---------
+Placa utilizada
+Placa Pequena (DE0-CV)
+Cyclone V: 5CEBA4F23C7
+---------
+
+Inputs:
+
+Sinal	Pino FPGA	Dispositivo
+A0	PIN_U13		SW0
+A1	PIN_V13		SW1
+A2	PIN_T13		SW2
+A3	PIN_T12		SW3
+sinalA	PIN_AA15	SW4
+B0	PIN_AB15	SW5
+B1	PIN_AA14	SW6
+B2	PIN_AA13	SW7
+B3	PIN_AB13	SW8
+sinalB	PIN_AB12	SW9
+
+-------------
+Outputs:
+
+Indicação de sinal
+Sinal		Pino FPGA
+ledSinalA	PIN_AA2
+ledSinalB	PIN_L1
+
+Display da entrada A
+Segmento	Pino FPGA
+x1		PIN_N9
+x2		PIN_M8
+x3		PIN_T14
+x4		PIN_P14
+x5		PIN_C1
+x6		PIN_C2
+x7		PIN_W19
+
+Display da entrada B
+Segmento	Pino FPGA
+y1		PIN_Y16
+y2		PIN_W16
+y3		PIN_Y17
+y4		PIN_V16
+y5		PIN_U17
+y6		PIN_V18
+y7		PIN_V19
+
+Display do nibble menos significativo do resultado
+Segmento	Pino FPGA
+z1		PIN_U21
+z2		PIN_V21
+z3		PIN_W22
+z4		PIN_W21
+z5		PIN_Y22
+z6		PIN_Y21
+z7		PIN_AA22
+
+Display do nibble mais significativo do resultado
+Segmento	Pino FPGA
+w1		PIN_AA20
+w2		PIN_AB20
+w3		PIN_AA19
+w4		PIN_AA18
+w5		PIN_AB18
+w6		PIN_AA17
+w7		PIN_U22
+
+Segmento adicional
+Sinal	Pino FPGA
+hex6	PIN_AB21
